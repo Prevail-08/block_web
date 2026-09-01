@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Contact | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <h1>Contact us</h1>
+      <p>{{ content.get('contact_intro', '') }}</p>
+      <ul class="contact-info">
+        {% if site.address %}<li><strong>Address:</strong> {{ site.address }}</li>{% endif %}
+        {% if site.phone %}<li><strong>Phone:</strong> <a href="tel:{{ site.phone }}">{{ site.phone }}</a></li>{% endif %}
+        {% if site.email %}<li><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+        {% if site.hours %}<li><strong>Hours:</strong> {{ site.hours }}</li>{% endif %}
+      </ul>
+    </div>
+    <form class="form" method="post" action="{{ url_for('contact') }}">
+      <h2>Send a message</h2>
+      <label>Name<input name="name" required maxlength="120" /></label>
+      <label>Email<input type="email" name="email" required maxlength="160" /></label>
+      <label>Phone<input name="phone" maxlength="40" /></label>
+      <label>Company<input name="company" maxlength="160" /></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

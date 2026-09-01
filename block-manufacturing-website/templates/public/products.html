@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Products | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Products</h1>
+    <p class="lead">Explore our full range of concrete blocks, pavers, and specialty units.</p>
+    <div class="product-grid">
+      {% for p in products %}
+        <a class="product-card" href="{{ url_for('product_detail', slug=p.slug) }}">
+          <div class="product-image">
+            {% if p.image_path %}<img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}" />{% endif %}
+          </div>
+          <div class="product-body">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.short_description }}</p>
+            <span class="link-arrow">View details &rarr;</span>
+          </div>
+        </a>
+      {% else %}
+        <p>No products published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

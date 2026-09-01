@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Portfolio | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1>Project portfolio</h1>
+    <p class="lead">A selection of recent projects we are proud to have supplied.</p>
+    <div class="portfolio-grid">
+      {% for p in projects %}
+        <a class="portfolio-card" href="{{ url_for('portfolio_detail', slug=p.slug) }}">
+          <div class="portfolio-image">
+            {% if p.cover_image %}<img src="{{ url_for('static', filename=p.cover_image) }}" alt="{{ p.title }}" />{% endif %}
+          </div>
+          <div class="portfolio-body">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.summary }}</p>
+            <small>{% if p.location %}{{ p.location }}{% endif %}{% if p.completed_on %} &middot; {{ p.completed_on }}{% endif %}</small>
+          </div>
+        </a>
+      {% else %}
+        <p>No projects published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

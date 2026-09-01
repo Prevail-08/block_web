@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container two-col">
+    <div class="product-image-large">
+      {% if product.image_path %}<img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" />{% endif %}
+    </div>
+    <div>
+      <h1>{{ product.name }}</h1>
+      <p class="lead">{{ product.short_description }}</p>
+      <dl class="spec-list">
+        {% if product.size_label %}<dt>Size</dt><dd>{{ product.size_label }}</dd>{% endif %}
+        {% if product.dimensions %}<dt>Dimensions</dt><dd>{{ product.dimensions }}</dd>{% endif %}
+        {% if product.price_amount %}<dt>Price</dt><dd>{{ product.price_amount }} {{ product.price_unit }}</dd>{% endif %}
+        <dt>Category</dt><dd>{{ product.category }}</dd>
+      </dl>
+      <div class="prose">{{ product.description }}</div>
+      <a class="btn btn-primary" href="{{ url_for('quote') }}?product={{ product.slug }}">Request a quote</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

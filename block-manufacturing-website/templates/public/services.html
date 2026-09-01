@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Services | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <h1>Services</h1>
+    <p class="lead">{{ content.get('services_intro', '') }}</p>
+    <ul class="service-list">
+      <li><h3>Custom block manufacturing</h3><p>Custom sizes, mixes, and finishes for unique project requirements.</p></li>
+      <li><h3>Delivery &amp; logistics</h3><p>Flatbed delivery with scheduled drop-offs to keep your site moving.</p></li>
+      <li><h3>Technical consulting</h3><p>Spec the right block for your structural and aesthetic needs.</p></li>
+      <li><h3>Sustainability</h3><p>Recycled aggregate options and low-carbon mixes available on request.</p></li>
+    </ul>
+    <a class="btn btn-primary" href="{{ url_for('quote') }}">Discuss your project</a>
+  </div>
+</section>
+{% endblock %}

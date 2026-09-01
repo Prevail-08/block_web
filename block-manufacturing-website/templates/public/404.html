@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow text-center">
+    <h1>404 &mdash; Page not found</h1>
+    <p>The page you were looking for could not be found.</p>
+    <a class="btn btn-primary" href="{{ url_for('home') }}">Back to home</a>
+  </div>
+</section>
+{% endblock %}

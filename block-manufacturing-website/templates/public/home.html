@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>{{ content.get('home_hero_title', 'Building Strong Foundations') }}</h1>
+      <p class="hero-sub">{{ content.get('home_hero_subtitle', '') }}</p>
+      <a class="btn btn-primary" href="{{ url_for('quote') }}">{{ content.get('home_hero_cta_label', 'Request a Quote') }}</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-blocks">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container value-prop">
+    <h2>Why builders choose us</h2>
+    <p>{{ content.get('home_value_prop', '') }}</p>
+    <div class="features-grid">
+      <div class="feature"><h3>Consistent quality</h3><p>Every block is compression-tested to spec.</p></div>
+      <div class="feature"><h3>On-time delivery</h3><p>Reliable scheduling across the region.</p></div>
+      <div class="feature"><h3>Custom solutions</h3><p>Custom sizes, mixes, and finishes on request.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>Featured products</h2>
+    <div class="product-grid">
+      {% for p in products %}
+        <a class="product-card" href="{{ url_for('product_detail', slug=p.slug) }}">
+          <div class="product-image">
+            {% if p.image_path %}<img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}" />{% endif %}
+          </div>
+          <div class="product-body">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.short_description }}</p>
+            <span class="link-arrow">View details &rarr;</span>
+          </div>
+        </a>
+      {% else %}
+        <p>No products published yet.</p>
+      {% endfor %}
+    </div>
+    <p class="text-center mt-3"><a class="btn btn-outline" href="{{ url_for('products') }}">Browse all products</a></p>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="section">
+  <div class="container">
+    <h2>What customers say</h2>
+    <div class="testimonial-grid">
+      {% for t in testimonials %}
+        <blockquote class="testimonial">
+          <p>&ldquo;{{ t.body }}&rdquo;</p>
+          <footer><strong>{{ t.customer_name }}</strong>{% if t.company %}, <span>{{ t.company }}</span>{% endif %}</footer>
+        </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section-cta">
+  <div class="container text-center">
+    <h2>Planning a project?</h2>
+    <p>Tell us what you need and we will get back to you within one business day.</p>
+    <a class="btn btn-primary" href="{{ url_for('quote') }}">Request a Quote</a>
+  </div>
+</section>
+{% endblock %}

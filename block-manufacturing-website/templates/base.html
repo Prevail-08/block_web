@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ site.company_name or 'Block Co.' }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ content.get('home_value_prop', 'Quality concrete blocks for every project.') }}{% endblock %}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" />
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">BC</span>
+        <span class="brand-name">{{ site.company_name or 'Block Co.' }}</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <nav class="site-nav" id="site-nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('products') }}">Products</a>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a class="btn btn-primary btn-sm" href="{{ url_for('quote') }}">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flash-area">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>{{ site.company_name or 'Block Co.' }}</h4>
+        <p>{{ content.get('footer_blurb', '') }}</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        {% if site.address %}<p>{{ site.address }}</p>{% endif %}
+        {% if site.phone %}<p>{{ site.phone }}</p>{% endif %}
+        {% if site.email %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+        {% if site.hours %}<p>{{ site.hours }}</p>{% endif %}
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('products') }}">Products</a></li>
+          <li><a href="{{ url_for('services') }}">Services</a></li>
+          <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+          <li><a href="{{ url_for('quote') }}">Request a Quote</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul class="footer-social">
+          {% if site.social_facebook %}<li><a href="{{ site.social_facebook }}" rel="noopener">Facebook</a></li>{% endif %}
+          {% if site.social_instagram %}<li><a href="{{ site.social_instagram }}" rel="noopener">Instagram</a></li>{% endif %}
+          {% if site.social_linkedin %}<li><a href="{{ site.social_linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>&copy; {{ now.year }} {{ site.company_name or 'Block Co.' }}. All rights reserved.</small>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

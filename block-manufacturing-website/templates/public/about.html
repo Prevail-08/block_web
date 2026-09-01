@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}About | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <h1>About {{ site.company_name }}</h1>
+    <p class="lead">{{ content.get('home_about_excerpt', '') }}</p>
+    <div class="prose"><p>{{ content.get('about_body', '') }}</p></div>
+    <a class="btn btn-primary mt-3" href="{{ url_for('contact') }}">Get in touch</a>
+  </div>
+</section>
+{% endblock %}

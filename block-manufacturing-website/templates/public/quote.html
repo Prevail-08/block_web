@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Request a Quote | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <h1>Request a quote</h1>
+    <p class="lead">Tell us about your project and we will reply with pricing and lead times within one business day.</p>
+    <form class="form" method="post" action="{{ url_for('quote') }}" enctype="multipart/form-data" id="quote-form">
+      <fieldset>
+        <legend>Your contact</legend>
+        <label>Name<input name="name" required maxlength="120" value="{{ form.name or '' }}" /></label>
+        <label>Email<input type="email" name="email" required maxlength="160" value="{{ form.email or '' }}" /></label>
+        <label>Phone<input name="phone" required maxlength="40" value="{{ form.phone or '' }}" /></label>
+        <label>Company<input name="company" maxlength="160" value="{{ form.company or '' }}" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Project details</legend>
+        <label>Block type
+          <select name="block_type">
+            <option value="">Select&hellip;</option>
+            <option value="hollow" {% if form.block_type == 'hollow' %}selected{% endif %}>Hollow block</option>
+            <option value="solid" {% if form.block_type == 'solid' %}selected{% endif %}>Solid block</option>
+            <option value="paving" {% if form.block_type == 'paving' %}selected{% endif %}>Paver</option>
+            <option value="interlocking" {% if form.block_type == 'interlocking' %}selected{% endif %}>Interlocking</option>
+            <option value="custom" {% if form.block_type == 'custom' %}selected{% endif %}>Custom</option>
+          </select>
+        </label>
+        <label>Dimensions<input name="dimensions" placeholder="e.g. 390x190x190 mm" value="{{ form.dimensions or '' }}" /></label>
+        <label>Quantity<input type="number" min="0" name="quantity" value="{{ form.quantity or '' }}" /></label>
+        <label>Delivery address<textarea name="delivery_address" rows="2" required>{{ form.delivery_address or '' }}</textarea></label>
+        <label>Delivery city<input name="delivery_city" value="{{ form.delivery_city or '' }}" /></label>
+        <label>Timeline
+          <select name="timeline">
+            <option value="">Select&hellip;</option>
+            <option value="asap" {% if form.timeline == 'asap' %}selected{% endif %}>As soon as possible</option>
+            <option value="2-4 weeks" {% if form.timeline == '2-4 weeks' %}selected{% endif %}>2&ndash;4 weeks</option>
+            <option value="1-3 months" {% if form.timeline == '1-3 months' %}selected{% endif %}>1&ndash;3 months</option>
+            <option value="flexible" {% if form.timeline == 'flexible' %}selected{% endif %}>Flexible</option>
+          </select>
+        </label>
+        <label>Budget range
+          <select name="budget_range">
+            <option value="">Select&hellip;</option>
+            <option value="<5k" {% if form.budget_range == '<5k' %}selected{% endif %}>Under $5,000</option>
+            <option value="5-25k" {% if form.budget_range == '5-25k' %}selected{% endif %}>$5,000 &ndash; $25,000</option>
+            <option value="25-100k" {% if form.budget_range == '25-100k' %}selected{% endif %}>$25,000 &ndash; $100,000</option>
+            <option value="100k+" {% if form.budget_range == '100k+' %}selected{% endif %}>$100,000+</option>
+          </select>
+        </label>
+        <label>Description<textarea name="description" rows="4">{{ form.description or '' }}</textarea></label>
+        <label>Drawing or photo (optional)<input type="file" name="attachment" accept="image/*,.pdf" /></label>
+      </fieldset>
+      <button class="btn btn-primary" type="submit">Submit inquiry</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/quote.js') }}"></script>{% endblock %}

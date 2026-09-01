@@ -11,7 +11,13 @@ from email.message import EmailMessage
 from pathlib import Path
 from uuid import uuid4
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    def load_dotenv(*_args, **_kwargs):
+        return False
+
 from flask import (
     Flask, abort, flash, g, redirect, render_template, request,
     send_from_directory, url_for,
@@ -21,8 +27,6 @@ from PIL import Image
 import auth
 import models
 from db import db_cursor, init_db
-
-load_dotenv()
 
 BASE_DIR = Path(__file__).parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"

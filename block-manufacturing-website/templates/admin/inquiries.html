@@ -1,0 +1,41 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Inquiries{% endblock %}
+{% block page_title %}<h1>Inquiries</h1>{% endblock %}
+{% block content %}
+<form class="filter-bar" method="get">
+  <input type="search" name="q" placeholder="Search name, email, ref, city" value="{{ filters.q }}" />
+  <select name="status">
+    <option value="">All statuses</option>
+    {% for s in statuses %}
+      <option value="{{ s }}" {% if filters.status == s %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <input type="date" name="from" value="{{ filters.from }}" />
+  <input type="date" name="to" value="{{ filters.to }}" />
+  <button class="btn btn-primary" type="submit">Filter</button>
+  <a class="btn btn-outline" href="{{ url_for('admin_inquiries_export') }}">Export CSV</a>
+</form>
+
+<div class="card">
+  <table class="data-table">
+    <thead><tr><th>Ref</th><th>Date</th><th>Name</th><th>Email</th><th>Product</th><th>Qty</th><th>City</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for i in items %}
+        <tr>
+          <td>{{ i.ref_code }}</td>
+          <td>{{ i.created_at }}</td>
+          <td>{{ i.name }}</td>
+          <td>{{ i.email }}</td>
+          <td>{{ i.block_type or '—' }}</td>
+          <td>{{ i.quantity or '—' }}</td>
+          <td>{{ i.delivery_city or '—' }}</td>
+          <td><span class="badge badge-{{ i.status }}">{{ i.status }}</span></td>
+          <td><a href="{{ url_for('admin_inquiry_detail', inquiry_id=i.id) }}">Open</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="9" class="muted">No inquiries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

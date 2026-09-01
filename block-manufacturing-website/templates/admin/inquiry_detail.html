@@ -1,0 +1,66 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Inquiry {{ inquiry.ref_code }}{% endblock %}
+{% block page_title %}<h1>Inquiry {{ inquiry.ref_code }}</h1>{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="detail-grid">
+    <div>
+      <h2>Contact</h2>
+      <p><strong>{{ inquiry.name }}</strong></p>
+      <p><a href="mailto:{{ inquiry.email }}">{{ inquiry.email }}</a></p>
+      <p>{{ inquiry.phone }}</p>
+      {% if inquiry.company %}<p>{{ inquiry.company }}</p>{% endif %}
+    </div>
+    <div>
+      <h2>Project</h2>
+      <p><strong>Block type:</strong> {{ inquiry.block_type or '—' }}</p>
+      <p><strong>Dimensions:</strong> {{ inquiry.dimensions or '—' }}</p>
+      <p><strong>Quantity:</strong> {{ inquiry.quantity or '—' }}</p>
+      <p><strong>Delivery:</strong> {{ inquiry.delivery_address }}, {{ inquiry.delivery_city }}</p>
+      <p><strong>Timeline:</strong> {{ inquiry.timeline or '—' }}</p>
+      <p><strong>Budget:</strong> {{ inquiry.budget_range or '—' }}</p>
+    </div>
+    <div>
+      <h2>Status</h2>
+      <form method="post" class="inline">
+        <input type="hidden" name="action" value="status" />
+        <select name="status">
+          {% for s in statuses %}<option value="{{ s }}" {% if inquiry.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-primary" type="submit">Update</button>
+      </form>
+      <p class="muted">Current: <span class="badge badge-{{ inquiry.status }}">{{ inquiry.status }}</span></p>
+    </div>
+  </div>
+  {% if inquiry.description %}
+    <h2>Description</h2>
+    <p>{{ inquiry.description }}</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Add note</h2>
+  <form method="post">
+    <input type="hidden" name="action" value="note" />
+    <textarea name="note" rows="3" required></textarea>
+    <button class="btn btn-primary" type="submit">Save note</button>
+  </form>
+  <h3>Notes</h3>
+  <ul class="timeline">
+    {% for n in notes %}
+      <li><strong>{{ n.user_name or 'System' }}</strong> <span class="muted">{{ n.created_at }}</span><p>{{ n.note }}</p></li>
+    {% else %}
+      <li class="muted">No notes yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Activity</h2>
+  <ul class="timeline">
+    {% for e in events %}
+      <li><strong>{{ e.user_name or 'System' }}</strong> <span class="muted">{{ e.created_at }}</span><p>{{ e.details }}</p></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

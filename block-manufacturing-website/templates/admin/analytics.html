@@ -1,0 +1,33 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Analytics{% endblock %}
+{% block page_title %}<h1>Analytics</h1>{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Inquiries per month</h2>
+  <table class="data-table">
+    <thead><tr><th>Month</th><th>Inquiries</th></tr></thead>
+    <tbody>
+      {% for m in monthly %}
+        <tr><td>{{ m.month }}</td><td>{{ m.c }}</td></tr>
+      {% else %}
+        <tr><td colspan="2" class="muted">No data yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>By status</h2>
+  <ul class="kv-list">
+    {% for s, c in by_status.items() %}<li><span>{{ s }}</span><strong>{{ c }}</strong></li>{% endfor %}
+  </ul>
+  <p>Conversion: <strong>{{ conversion }}%</strong></p>
+</div>
+
+<div class="card">
+  <h2>Top block types</h2>
+  <ul class="kv-list">
+    {% for p in top_products %}<li><span>{{ p.block_type }}</span><strong>{{ p.c }}</strong></li>{% else %}<li class="muted">No data yet.</li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

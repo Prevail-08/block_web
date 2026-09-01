@@ -1,0 +1,24 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Products{% endblock %}
+{% block page_title %}<h1>Products</h1>{% endblock %}
+{% block content %}
+<p><a class="btn btn-primary" href="{{ url_for('admin_product_new') }}">Add product</a></p>
+<div class="card">
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.price_amount or '—' }} {{ p.price_unit }}</td>
+          <td>{{ 'Yes' if p.is_active else 'No' }}</td>
+          <td><a href="{{ url_for('admin_product_edit', product_id=p.id) }}">Edit</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">No products yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

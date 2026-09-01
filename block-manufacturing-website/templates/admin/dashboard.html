@@ -1,0 +1,32 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}<h1>Dashboard</h1>{% endblock %}
+{% block content %}
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Total inquiries</div><div class="kpi-value">{{ total }}</div></div>
+  <div class="kpi"><div class="kpi-label">This month</div><div class="kpi-value">{{ this_month }}</div></div>
+  <div class="kpi"><div class="kpi-label">Conversion</div><div class="kpi-value">{{ conversion }}%</div></div>
+  <div class="kpi"><div class="kpi-label">Quoted</div><div class="kpi-value">{{ by_status.get('quoted', 0) }}</div></div>
+</div>
+
+<div class="card">
+  <h2>Recent inquiries</h2>
+  <table class="data-table">
+    <thead><tr><th>Ref</th><th>Date</th><th>Name</th><th>Product</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for i in recent %}
+        <tr>
+          <td>{{ i.ref_code }}</td>
+          <td>{{ i.created_at }}</td>
+          <td>{{ i.name }}</td>
+          <td>{{ i.block_type or '—' }}</td>
+          <td><span class="badge badge-{{ i.status }}">{{ i.status }}</span></td>
+          <td><a href="{{ url_for('admin_inquiry_detail', inquiry_id=i.id) }}">Open</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="muted">No inquiries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

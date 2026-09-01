@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in | {{ site.company_name }} Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body class="admin admin-login">
+  <div class="login-card">
+    <h1>{{ site.company_name }} Admin</h1>
+    {% if not_found %}<div class="flash flash-warning">Page not found.</div>{% endif %}
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <label>Email<input type="email" name="email" required autofocus /></label>
+      <label>Password<input type="password" name="password" required /></label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+    <p class="muted">Default: admin@example.com / changeme</p>
+  </div>
+</body>
+</html>

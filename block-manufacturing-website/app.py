@@ -241,6 +241,300 @@ def thank_you():
     return render_template("public/thank_you.html", ref=request.args.get("ref", ""))
 
 
+# ---------- Admin auth ----------
+
+@app.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "POST":
+        email = (request.form.get("email") or "").strip().lower()
+        password = request.form.get("password") or ""
+        user = models.get_user_by_email(email)
+        if user and user["is_active"] and auth.verify_password(password, user["password_hash"]):
+            auth.login_user(user)
+            flash("Welcome back!", "success")
+            return redirect(request.args.get("next") or url_for("admin_dashboard"))
+        flash("Invalid email or password.", "danger")
+    return render_template("admin/login.html")
+
+
+@app.route("/admin/logout")
+def admin_logout():
+    auth.logout_user()
+    flash("You have been logged out.", "info")
+    return redirect(url_for("admin_login"))
+
+
+# ---------- Admin dashboard ----------
+
+@app.route("/admin")
+@auth.login_required
+def admin_dashboard():
+    return render_template(
+        "admin/dashboard.html",
+        total=models.total_inquiries(),
+        this_month=models.inquiries_this_month(),
+        by_status=models.inquiry_counts_by_status(),
+        monthly=models.inquiry_counts_by_month(),
+        conversion=models.conversion_rate(),
+        recent=models.list_inquiries(limit=8),
+    )
+
+
+@app.route("/admin/inquiries")
+@auth.login_required
+def admin_inquiries():
+    status = request.args.get("status") or None
+    search = request.args.get("q") or None
+    date_from = request.args.get("from") or None
+    date_to = request.args.get("to") or None
+    items = models.list_inquiries(
+        status=status, search=search, date_from=date_from, date_to=date_to
+    )
+    return render_template(
+        "admin/inquiries.html",
+        items=items,
+        statuses=models.INQUIRY_STATUSES,
+        filters={"status": status or "", "q": search or "", "from": date_from or "", "to": date_to or ""},
+    )
+
+
+@app.route("/admin/inquiries/<int:inquiry_id>", methods=["GET", "POST"])
+@auth.login_required
+def admin_inquiry_detail(inquiry_id: int):
+    inquiry = models.get_inquiry(inquiry_id)
+    if not inquiry:
+        abort(404)
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "note":
+            note = (request.form.get("note") or "").strip()
+            if note:
+                models.add_inquiry_note(inquiry_id, g.user["id"] if g.user else None, note)
+                flash("Note added.", "success")
+        elif action == "status":
+            new_status = request.form.get("status")
+            models.update_inquiry_status(
+                inquiry_id, g.user["id"] if g.user else None, new_status
+            )
+            flash("Status updated.", "success")
+        return redirect(url_for("admin_inquiry_detail", inquiry_id=inquiry_id))
+    return render_template(
+        "admin/inquiry_detail.html",
+        inquiry=inquiry,
+        notes=models.get_inquiry_notes(inquiry_id),
+        events=models.get_inquiry_events(inquiry_id),
+        statuses=models.INQUIRY_STATUSES,
+    )
+
+
+@app.route("/admin/inquiries/export.csv")
+@auth.login_required
+def admin_inquiries_export():
+    items = models.list_inquiries(limit=10000)
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "ref", "created_at", "name", "email", "phone", "company",
+            "block_type", "dimensions", "quantity", "delivery_city",
+            "delivery_address", "timeline", "budget_range", "status", "description",
+        ]
+    )
+    for it in items:
+        writer.writerow(
+            [
+                it["ref_code"], it["created_at"], it["name"], it["email"],
+                it["phone"], it["company"], it["block_type"], it["dimensions"],
+                it["quantity"], it["delivery_city"], it["delivery_address"],
+                it["timeline"], it["budget_range"], it["status"], it["description"],
+            ]
+        )
+    return app.response_class(
+        buf.getvalue(),
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=inquiries.csv"},
+    )
+
+
+@app.route("/admin/customers")
+@auth.login_required
+def admin_customers():
+    return render_template("admin/customers.html", customers=models.list_customers())
+
+
+@app.route("/admin/customers/<int:customer_id>")
+@auth.login_required
+def admin_customer_detail(customer_id: int):
+    customer = models.get_customer(customer_id)
+    if not customer:
+        abort(404)
+    return render_template(
+        "admin/customers.html",
+        customer=customer,
+        inquiries=models.get_customer_inquiries(customer_id),
+        customers=models.list_customers(),
+    )
+
+
+@app.route("/admin/products")
+@auth.login_required
+def admin_products():
+    return render_template("admin/products.html", products=models.list_products())
+
+
+@app.route("/admin/products/new", methods=["GET", "POST"])
+@auth.login_required
+def admin_product_new():
+    if request.method == "POST":
+        data = _build_product_payload(request.form, request.files)
+        new_id = models.create_product(data)
+        flash("Product created.", "success")
+        return redirect(url_for("admin_product_edit", product_id=new_id))
+    return render_template("admin/product_form.html", product=None)
+
+
+@app.route("/admin/products/<int:product_id>/edit", methods=["GET", "POST"])
+@auth.login_required
+def admin_product_edit(product_id: int):
+    product = models.get_product(product_id)
+    if not product:
+        abort(404)
+    if request.method == "POST":
+        if request.form.get("_delete") == "1":
+            models.delete_product(product_id)
+            flash("Product deleted.", "info")
+            return redirect(url_for("admin_products"))
+        data = _build_product_payload(request.form, request.files, existing=product)
+        models.update_product(product_id, data)
+        flash("Product updated.", "success")
+        return redirect(url_for("admin_product_edit", product_id=product_id))
+    return render_template("admin/product_form.html", product=product)
+
+
+def _build_product_payload(form, files, existing=None) -> dict:
+    name = (form.get("name") or "").strip()
+    slug = (form.get("slug") or "").strip() or _slugify(name)
+    try:
+        price = float(form.get("price_amount") or 0) or None
+    except ValueError:
+        price = None
+    try:
+        sort_order = int(form.get("sort_order") or 0)
+    except ValueError:
+        sort_order = 0
+    payload = {
+        "name": name,
+        "slug": slug,
+        "category": (form.get("category") or "general").strip(),
+        "size_label": (form.get("size_label") or "").strip(),
+        "dimensions": (form.get("dimensions") or "").strip(),
+        "short_description": (form.get("short_description") or "").strip(),
+        "description": (form.get("description") or "").strip(),
+        "price_amount": price,
+        "price_unit": (form.get("price_unit") or "").strip(),
+        "is_active": 1 if form.get("is_active") == "on" else 0,
+        "sort_order": sort_order,
+    }
+    if files and files.get("image"):
+        try:
+            payload["image_path"] = _save_image(files["image"], "products")
+        except ValueError as exc:
+            flash(str(exc), "danger")
+    return payload
+
+
+@app.route("/admin/analytics")
+@auth.login_required
+def admin_analytics():
+    return render_template(
+        "admin/analytics.html",
+        monthly=models.inquiry_counts_by_month(),
+        by_status=models.inquiry_counts_by_status(),
+        top_products=models.top_products_requested(),
+        total=models.total_inquiries(),
+        conversion=models.conversion_rate(),
+    )
+
+
+@app.route("/admin/content", methods=["GET", "POST"])
+@auth.login_required
+def admin_content():
+    if request.method == "POST":
+        for key, value in request.form.items():
+            if key.startswith("_"):
+                continue
+            models.set_content(key, value, g.user["id"] if g.user else None)
+        flash("Content updated.", "success")
+        return redirect(url_for("admin_content"))
+    return render_template("admin/content.html", content=models.get_all_content())
+
+
+@app.route("/admin/users", methods=["GET", "POST"])
+@auth.admin_required
+def admin_users():
+    if request.method == "POST":
+        action = request.form.get("action")
+        if action == "create":
+            name = (request.form.get("name") or "").strip()
+            email = (request.form.get("email") or "").strip().lower()
+            password = request.form.get("password") or ""
+            role = request.form.get("role") or "editor"
+            if not name or not email or not password:
+                flash("Name, email, and password are required.", "danger")
+            elif models.get_user_by_email(email):
+                flash("A user with that email already exists.", "danger")
+            else:
+                models.create_user(name, email, auth.hash_password(password), role=role)
+                flash("User created.", "success")
+        elif action == "toggle":
+            user = models.get_user_by_id(int(request.form.get("user_id")))
+            if user:
+                models.update_user(user["id"], {"is_active": 0 if user["is_active"] else 1})
+                flash("User updated.", "success")
+        return redirect(url_for("admin_users"))
+    return render_template("admin/users.html", users=models.list_users())
+
+
+@app.route("/admin/settings", methods=["GET", "POST"])
+@auth.admin_required
+def admin_settings():
+    if request.method == "POST":
+        with db_cursor(commit=True) as cur:
+            cur.execute(
+                """UPDATE site_settings SET
+                    company_name = ?, address = ?, phone = ?, email = ?, hours = ?,
+                    social_facebook = ?, social_instagram = ?, social_linkedin = ?,
+                    notification_emails = ?, inquiry_intro = ?,
+                    confirmation_subject = ?, confirmation_template = ?,
+                    updated_at = datetime('now')
+                   WHERE id = 1""",
+                (
+                    request.form.get("company_name", ""),
+                    request.form.get("address", ""),
+                    request.form.get("phone", ""),
+                    request.form.get("email", ""),
+                    request.form.get("hours", ""),
+                    request.form.get("social_facebook", ""),
+                    request.form.get("social_instagram", ""),
+                    request.form.get("social_linkedin", ""),
+                    request.form.get("notification_emails", ""),
+                    request.form.get("inquiry_intro", ""),
+                    request.form.get("confirmation_subject", ""),
+                    request.form.get("confirmation_template", ""),
+                ),
+            )
+        flash("Settings saved.", "success")
+        return redirect(url_for("admin_settings"))
+    return render_template("admin/settings.html", settings=models.get_settings())
+
+
+# ---------- Static helpers ----------
+
+@app.route("/uploads/<path:filename>")
+def uploads(filename):
+    return send_from_directory(UPLOAD_DIR, filename)
+
+
 # ---------- Errors ----------
 
 @app.errorhandler(404)

@@ -1,0 +1,17 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Content{% endblock %}
+{% block page_title %}<h1>Content</h1>{% endblock %}
+{% block content %}
+<form class="form" method="post">
+  <label>Home hero title<input name="home_hero_title" value="{{ content.get('home_hero_title', '') }}" /></label>
+  <label>Home hero subtitle<textarea name="home_hero_subtitle" rows="2">{{ content.get('home_hero_subtitle', '') }}</textarea></label>
+  <label>Home hero CTA label<input name="home_hero_cta_label" value="{{ content.get('home_hero_cta_label', '') }}" /></label>
+  <label>Home value prop<textarea name="home_value_prop" rows="2">{{ content.get('home_value_prop', '') }}</textarea></label>
+  <label>Home about excerpt<textarea name="home_about_excerpt" rows="2">{{ content.get('home_about_excerpt', '') }}</textarea></label>
+  <label>About body<textarea name="about_body" rows="8">{{ content.get('about_body', '') }}</textarea></label>
+  <label>Services intro<textarea name="services_intro" rows="3">{{ content.get('services_intro', '') }}</textarea></label>
+  <label>Contact intro<textarea name="contact_intro" rows="3">{{ content.get('contact_intro', '') }}</textarea></label>
+  <label>Footer blurb<textarea name="footer_blurb" rows="2">{{ content.get('footer_blurb', '') }}</textarea></label>
+  <button class="btn btn-primary" type="submit">Save content</button>
+</form>
+{% endblock %}

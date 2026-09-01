@@ -1,0 +1,42 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Users{% endblock %}
+{% block page_title %}<h1>Users</h1>{% endblock %}
+{% block content %}
+<form class="form" method="post">
+  <input type="hidden" name="action" value="create" />
+  <div class="form-row">
+    <label>Name<input name="name" required /></label>
+    <label>Email<input type="email" name="email" required /></label>
+    <label>Password<input type="password" name="password" required /></label>
+    <label>Role
+      <select name="role">
+        <option value="editor">Editor</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" type="submit">Add user</button>
+  </div>
+</form>
+
+<div class="card">
+  <table class="data-table">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Last login</th><th></th></tr></thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td>
+          <td>{{ 'Yes' if u.is_active else 'No' }}</td>
+          <td>{{ u.last_login_at or '—' }}</td>
+          <td>
+            <form method="post" class="inline">
+              <input type="hidden" name="action" value="toggle" />
+              <input type="hidden" name="user_id" value="{{ u.id }}" />
+              <button class="btn btn-sm" type="submit">{{ 'Disable' if u.is_active else 'Enable' }}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

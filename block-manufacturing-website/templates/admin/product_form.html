@@ -1,0 +1,37 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}{{ 'Edit' if product else 'Add' }} product{% endblock %}
+{% block page_title %}<h1>{{ 'Edit' if product else 'Add' }} product</h1>{% endblock %}
+{% block content %}
+<form class="form" method="post" enctype="multipart/form-data">
+  <label>Name<input name="name" required value="{{ product.name if product else '' }}" /></label>
+  <label>Slug<input name="slug" value="{{ product.slug if product else '' }}" placeholder="auto-generated if blank" /></label>
+  <label>Category
+    <select name="category">
+      <option value="hollow" {% if product and product.category == 'hollow' %}selected{% endif %}>Hollow</option>
+      <option value="solid" {% if product and product.category == 'solid' %}selected{% endif %}>Solid</option>
+      <option value="paving" {% if product and product.category == 'paving' %}selected{% endif %}>Paving</option>
+      <option value="interlocking" {% if product and product.category == 'interlocking' %}selected{% endif %}>Interlocking</option>
+      <option value="custom" {% if product and product.category == 'custom' %}selected{% endif %}>Custom</option>
+      <option value="general" {% if product and product.category == 'general' %}selected{% endif %}>General</option>
+    </select>
+  </label>
+  <label>Size label<input name="size_label" value="{{ product.size_label if product else '' }}" /></label>
+  <label>Dimensions<input name="dimensions" value="{{ product.dimensions if product else '' }}" /></label>
+  <label>Short description<textarea name="short_description" rows="2">{{ product.short_description if product else '' }}</textarea></label>
+  <label>Description<textarea name="description" rows="6">{{ product.description if product else '' }}</textarea></label>
+  <label>Price<input type="number" step="0.01" name="price_amount" value="{{ product.price_amount if product else '' }}" /></label>
+  <label>Price unit<input name="price_unit" value="{{ product.price_unit if product else '' }}" placeholder="e.g. per piece" /></label>
+  <label>Sort order<input type="number" name="sort_order" value="{{ product.sort_order if product else 0 }}" /></label>
+  <label class="checkbox"><input type="checkbox" name="is_active" {% if product is none or product.is_active %}checked{% endif %} /> Active</label>
+  <label>Image<input type="file" name="image" accept="image/*" /></label>
+  {% if product and product.image_path %}
+    <p>Current image: <img class="thumb" src="{{ url_for('static', filename=product.image_path) }}" alt="" /></p>
+  {% endif %}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Save</button>
+    {% if product %}
+      <button class="btn btn-danger" type="submit" name="_delete" value="1" onclick="return confirm('Delete this product?')">Delete</button>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

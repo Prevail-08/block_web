@@ -1,0 +1,49 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}
+  {% if customer %}<h1>{{ customer.name }}</h1>{% else %}<h1>Customers</h1>{% endif %}
+{% endblock %}
+{% block content %}
+{% if customer %}
+  <p><a href="mailto:{{ customer.email }}">{{ customer.email }}</a> &middot; {{ customer.phone or '' }} &middot; {{ customer.company or '' }}</p>
+  <div class="card">
+    <h2>Inquiry history</h2>
+    <table class="data-table">
+      <thead><tr><th>Ref</th><th>Date</th><th>Product</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for i in inquiries %}
+          <tr>
+            <td>{{ i.ref_code }}</td><td>{{ i.created_at }}</td><td>{{ i.block_type or '—' }}</td>
+            <td><span class="badge badge-{{ i.status }}">{{ i.status }}</span></td>
+            <td><a href="{{ url_for('admin_inquiry_detail', inquiry_id=i.id) }}">Open</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">No inquiries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p><a href="{{ url_for('admin_customers') }}">&larr; Back to all customers</a></p>
+{% else %}
+  <div class="card">
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Last inquiry</th><th>Total</th><th></th></tr></thead>
+      <tbody>
+        {% for c in customers %}
+          <tr>
+            <td>{{ c.name or '—' }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.phone or '—' }}</td>
+            <td>{{ c.company or '—' }}</td>
+            <td>{{ c.last_inquiry_at or '—' }}</td>
+            <td>{{ c.total_inquiries }}</td>
+            <td><a href="{{ url_for('admin_customer_detail', customer_id=c.id) }}">View</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="muted">No customers yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endblock %}

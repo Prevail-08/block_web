@@ -26,7 +26,8 @@
         <input type="hidden" name="action" value="status" />
         <select name="status">
           {% for s in statuses %}
-            <option value="{{ s }}" {% if inquiry.status == s %}selected{% endif %}>{{ s }}</option>
+            <option value="{{ s }}"
+              {% if inquiry.status == s %}selected{% endif %}>{{ s }}</option>
           {% endfor %}
         </select>
         <button class="btn btn-primary" type="submit">Update</button>

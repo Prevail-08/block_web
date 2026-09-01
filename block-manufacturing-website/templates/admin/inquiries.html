@@ -7,7 +7,8 @@
   <select name="status">
     <option value="">All statuses</option>
     {% for s in statuses %}
-      <option value="{{ s }}" {% if filters.status == s %}selected{% endif %}>{{ s }}</option>
+      <option value="{{ s }}"
+        {% if filters.status == s %}selected{% endif %}>{{ s }}</option>
     {% endfor %}
   </select>
   <input type="date" name="from" value="{{ filters.from }}" />

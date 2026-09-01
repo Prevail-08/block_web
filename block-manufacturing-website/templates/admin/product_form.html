@@ -7,12 +7,18 @@
   <label>Slug<input name="slug" value="{{ product.slug if product else '' }}" placeholder="auto-generated if blank" /></label>
   <label>Category
     <select name="category">
-      <option value="hollow" {% if product and product.category == 'hollow' %}selected{% endif %}>Hollow</option>
-      <option value="solid" {% if product and product.category == 'solid' %}selected{% endif %}>Solid</option>
-      <option value="paving" {% if product and product.category == 'paving' %}selected{% endif %}>Paving</option>
-      <option value="interlocking" {% if product and product.category == 'interlocking' %}selected{% endif %}>Interlocking</option>
-      <option value="custom" {% if product and product.category == 'custom' %}selected{% endif %}>Custom</option>
-      <option value="general" {% if product and product.category == 'general' %}selected{% endif %}>General</option>
+      <option value="hollow"
+        {% if product and product.category == 'hollow' %}selected{% endif %}>Hollow</option>
+      <option value="solid"
+        {% if product and product.category == 'solid' %}selected{% endif %}>Solid</option>
+      <option value="paving"
+        {% if product and product.category == 'paving' %}selected{% endif %}>Paving</option>
+      <option value="interlocking"
+        {% if product and product.category == 'interlocking' %}selected{% endif %}>Interlocking</option>
+      <option value="custom"
+        {% if product and product.category == 'custom' %}selected{% endif %}>Custom</option>
+      <option value="general"
+        {% if product and product.category == 'general' %}selected{% endif %}>General</option>
     </select>
   </label>
   <label>Size label<input name="size_label" value="{{ product.size_label if product else '' }}" /></label>

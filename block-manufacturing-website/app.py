@@ -127,7 +127,8 @@ def _customer_email_body(ref_code: str, name: str) -> str:
 def home():
     return render_template(
         "public/home.html",
-        products=models.list_products(active_only=True)[:3],
+        products=models.list_products(active_only=True),
+        categories=models.list_categories(),
         testimonials=models.list_testimonials(published_only=True)[:3],
     )
 

@@ -29,23 +29,33 @@
 
 <section class="section section-alt">
   <div class="container">
-    <h2>Featured products</h2>
-    <div class="product-grid">
-      {% for p in products %}
-        <a class="product-card" href="{{ url_for('product_detail', slug=p.slug) }}">
-          <div class="product-image">
-            {% if p.image_path %}<img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}" />{% endif %}
+    <h2>Our Products</h2>
+    <p class="lead">From foundation materials to finishing supplies — everything your project needs, all in one place.</p>
+
+    {% for category in categories %}
+      {% set category_products = products | selectattr('category', 'equalto', category | lower) | list %}
+      {% if category_products %}
+        <div class="product-category">
+          <h3 class="category-title">{{ category }}</h3>
+          <div class="product-grid">
+            {% for p in category_products %}
+              <a class="product-card" href="{{ url_for('product_detail', slug=p.slug) }}">
+                <div class="product-image">
+                  {% if p.image_path %}<img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}" />{% else %}<div class="product-image-placeholder">{{ p.name[:2] | upper }}</div>{% endif %}
+                </div>
+                <div class="product-body">
+                  <h3>{{ p.name }}</h3>
+                  <p>{{ p.short_description }}</p>
+                  {% if p.price_amount %}<span class="product-price">{{ "%.2f" | format(p.price_amount) }} {{ p.price_unit or '' }}</span>{% endif %}
+                  <span class="link-arrow">View details &rarr;</span>
+                </div>
+              </a>
+            {% endfor %}
           </div>
-          <div class="product-body">
-            <h3>{{ p.name }}</h3>
-            <p>{{ p.short_description }}</p>
-            <span class="link-arrow">View details &rarr;</span>
-          </div>
-        </a>
-      {% else %}
-        <p>No products published yet.</p>
-      {% endfor %}
-    </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
     <p class="text-center mt-3"><a class="btn btn-outline" href="{{ url_for('products') }}">Browse all products</a></p>
   </div>
 </section>

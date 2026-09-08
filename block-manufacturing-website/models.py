@@ -211,8 +211,8 @@ def create_inquiry(data: dict) -> int:
             city=data.get("delivery_city", ""),
         )
         cur.execute(
-            "INSERT INTO inquiry_events (inquiry_id, event_type, details) VALUES (?, ?, ?)",
-            (inquiry_id, "created", "Inquiry submitted via website."),
+            "INSERT INTO inquiry_events (inquiry_id, event_type, details) VALUES (?, ?, 'created', 'Inquiry submitted via website.')",
+            (inquiry_id,),
         )
         return inquiry_id
 
@@ -295,7 +295,7 @@ def get_inquiry_events(inquiry_id: int) -> list:
 def add_inquiry_note(inquiry_id: int, user_id: Optional[int], note: str) -> None:
     with db_cursor(commit=True) as cur:
         cur.execute("INSERT INTO inquiry_notes (inquiry_id, user_id, note) VALUES (?, ?, ?)", (inquiry_id, user_id, note))
-        cur.execute("INSERT INTO inquiry_events (inquiry_id, user_id, event_type, details) VALUES (?, ?, 'note', ?)", (inquiry_id, user_id, "Note added."))
+        cur.execute("INSERT INTO inquiry_events (inquiry_id, user_id, event_type, details) VALUES (?, ?, 'note', 'Note added.')", (inquiry_id, user_id))
 
 
 def update_inquiry_status(inquiry_id: int, user_id: Optional[int], new_status: str) -> None:
@@ -400,3 +400,29 @@ def conversion_rate() -> float:
     if total == 0:
         return 0.0
     return round((counts.get("completed", 0) / total) * 100, 1)
+
+
+def list_categories() -> list:
+    """Return the display order of product categories for the homepage."""
+    return [
+        "Quality Blocks",
+        "Chippings",
+        "Sand",
+        "Bamboos",
+        "Zinc",
+        "Gravels",
+        "Hardcore",
+        "Cements",
+        "Oil Products",
+        "All Building Materials",
+    ]
+
+
+def get_products_by_category(category: str) -> list:
+    """Return active products matching a category slug."""
+    with db_cursor() as cur:
+        cur.execute(
+            "SELECT * FROM products WHERE category = ? AND is_active = 1 ORDER BY sort_order ASC, name ASC",
+            (category,),
+        )
+        return [dict(r) for r in cur.fetchall()]

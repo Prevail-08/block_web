@@ -32,29 +32,68 @@
     <h2>Our Products</h2>
     <p class="lead">From foundation materials to finishing supplies — everything your project needs, all in one place.</p>
 
-    {% for category in categories %}
-      {% set category_products = products | selectattr('category', 'equalto', category | lower) | list %}
-      {% if category_products %}
-        <div class="product-category">
-          <h3 class="category-title">{{ category }}</h3>
-          <div class="product-grid">
-            {% for p in category_products %}
-              <a class="product-card" href="{{ url_for('product_detail', slug=p.slug) }}">
-                <div class="product-image">
-                  {% if p.image_path %}<img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}" />{% else %}<div class="product-image-placeholder">{{ p.name[:2] | upper }}</div>{% endif %}
-                </div>
-                <div class="product-body">
-                  <h3>{{ p.name }}</h3>
-                  <p>{{ p.short_description }}</p>
-                  {% if p.price_amount %}<span class="product-price">{{ "%.2f" | format(p.price_amount) }} {{ p.price_unit or '' }}</span>{% endif %}
-                  <span class="link-arrow">View details &rarr;</span>
-                </div>
-              </a>
-            {% endfor %}
+    <div class="product-grid product-grid-compact">
+      {% set block_products = products | selectattr('category', 'equalto', 'quality blocks') | list %}
+      <div class="quality-block-group">
+        <h3 class="quality-block-title">Quality Blocks</h3>
+        <div class="quality-block-grid">
+          <div class="product-card compact-product-card">
+            <div class="product-image">
+              {% if block_products and block_products[0].image_path %}
+                <img src="{{ url_for('static', filename=block_products[0].image_path) }}" alt="9 inches" />
+              {% else %}
+                <div class="product-image-placeholder">9</div>
+              {% endif %}
+            </div>
+            <div class="product-body">
+              <h3>9 inches</h3>
+              <span class="link-arrow">9 inch blocks</span>
+            </div>
+          </div>
+          <div class="product-card compact-product-card">
+            <div class="product-image">
+              {% if block_products and block_products[1] and block_products[1].image_path %}
+                <img src="{{ url_for('static', filename=block_products[1].image_path) }}" alt="6 inches" />
+              {% else %}
+                <div class="product-image-placeholder">6</div>
+              {% endif %}
+            </div>
+            <div class="product-body">
+              <h3>6 inches</h3>
+              <span class="link-arrow">6 inch blocks</span>
+            </div>
           </div>
         </div>
-      {% endif %}
-    {% endfor %}
+      </div>
+
+      {% set note_categories = ['Oil Products', 'All Kinds of Quality Building Materials'] %}
+      {% for category in categories %}
+        {% if category != 'Quality Blocks' and category not in note_categories %}
+          {% set category_products = products | selectattr('category', 'equalto', category | lower) | list %}
+          {% set category_link = category_products[0].slug if category_products else None %}
+          <a class="product-card compact-product-card" href="{{ url_for('product_detail', slug=category_link) if category_link else '#' }}">
+            <div class="product-image">
+              {% if category_products and category_products[0].image_path %}
+                <img src="{{ url_for('static', filename=category_products[0].image_path) }}" alt="{{ category }}" />
+              {% else %}
+                <div class="product-image-placeholder">{{ category[:2] | upper }}</div>
+              {% endif %}
+            </div>
+            <div class="product-body">
+              <h3>{{ category }}</h3>
+              <p>{{ category_products[0].short_description if category_products else 'Quality materials for every build.' }}</p>
+              <span class="link-arrow">{{ category_products|length }} item{% if category_products|length != 1 %}s{% endif %}</span>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if 'Oil Products' in categories or 'All Kinds of Quality Building Materials' in categories %}
+      <div class="product-notes">
+        <p class="product-note">Oil Products and all kinds of quality building materials</p>
+      </div>
+    {% endif %}
 
     <p class="text-center mt-3"><a class="btn btn-outline" href="{{ url_for('products') }}">Browse all products</a></p>
   </div>

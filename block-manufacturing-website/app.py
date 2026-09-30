@@ -30,7 +30,9 @@ from db import db_cursor, init_db
 
 BASE_DIR = Path(__file__).parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"
+IMAGE_DIR = BASE_DIR / "image"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED_IMAGE_EXT = {"jpg", "jpeg", "png", "webp", "gif"}
 MAX_IMAGE_DIM = 1600
@@ -538,6 +540,10 @@ def admin_settings():
 @app.route("/uploads/<path:filename>")
 def uploads(filename):
     return send_from_directory(UPLOAD_DIR, filename)
+
+@app.route("/images/<path:filename>")
+def images(filename):
+    return send_from_directory(IMAGE_DIR, filename)
 
 
 # ---------- Errors ----------

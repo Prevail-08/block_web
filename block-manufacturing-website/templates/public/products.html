@@ -10,23 +10,23 @@
         <a class="product-card" href="{{ url_for('product_detail', slug=p.slug) }}">
           <div class="product-image">
             {% if p.name == '9 inches' or p.slug == '9-inches' or '9' in p.name %}
-              <img src="{{ url_for('static', filename='images/9inches.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='9inches.jpg') }}" alt="{{ p.name }}" />
             {% elif p.name == '6 inches' or p.slug == '6-inches' or '6' in p.name %}
-              <img src="{{ url_for('static', filename='images/6inches.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='6inches.jpg') }}" alt="{{ p.name }}" />
             {% elif 'chipping' in p.name|lower or p.slug == 'chippings' %}
-              <img src="{{ url_for('static', filename='images/rchippings.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='rchippings.jpg') }}" alt="{{ p.name }}" />
             {% elif 'sand' in p.name|lower %}
-              <img src="{{ url_for('static', filename='images/sand.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='sand.jpg') }}" alt="{{ p.name }}" />
             {% elif 'bamboo' in p.name|lower %}
-              <img src="{{ url_for('static', filename='images/Bamboo.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='Bamboo.jpg') }}" alt="{{ p.name }}" />
             {% elif 'zinc' in p.name|lower %}
-              <img src="{{ url_for('static', filename='images/zinc.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='zinc.jpg') }}" alt="{{ p.name }}" />
             {% elif 'gravel' in p.name|lower %}
-              <img src="{{ url_for('static', filename='images/gravel.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='gravel.jpg') }}" alt="{{ p.name }}" />
             {% elif 'hardcore' in p.name|lower %}
-              <img src="{{ url_for('static', filename='images/hardcore.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='hardcore.jpg') }}" alt="{{ p.name }}" />
             {% elif 'cement' in p.name|lower %}
-              <img src="{{ url_for('static', filename='images/cement.jpg') }}" alt="{{ p.name }}" />
+              <img src="{{ url_for('images', filename='cement.jpg') }}" alt="{{ p.name }}" />
             {% elif p.image_path %}
               <img src="{{ url_for('static', filename=p.image_path) }}" alt="{{ p.name }}" />
             {% endif %}

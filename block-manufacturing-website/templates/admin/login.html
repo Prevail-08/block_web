@@ -7,15 +7,49 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
 </head>
 <body class="admin admin-login">
-  <div class="login-card">
-    <h1>{{ site.company_name }} Admin</h1>
-    {% if not_found %}<div class="flash flash-warning">Page not found.</div>{% endif %}
-    <form method="post" action="{{ url_for('admin_login') }}">
-      <label>Email<input type="email" name="email" required autofocus /></label>
-      <label>Password<input type="password" name="password" required /></label>
-      <button class="btn btn-primary" type="submit">Sign in</button>
-    </form>
-    <p class="muted">Default: admin@example.com / changeme</p>
+  <div class="login-shell">
+    <aside class="login-hero" aria-label="Admin overview">
+      <div class="login-brand">{{ site.company_name }}</div>
+      <p class="eyebrow">Admin portal</p>
+      <h1>Welcome back.</h1>
+      <p class="intro">Manage inquiries, projects, products, and customer updates from one streamlined dashboard.</p>
+      <ul class="login-benefits">
+        <li>Live inquiry tracking</li>
+        <li>Product and content control</li>
+        <li>Secure site administration</li>
+      </ul>
+    </aside>
+
+    <main class="login-card">
+      <div class="login-card-header">
+        <span class="card-badge">Secure access</span>
+        <h2>Sign in</h2>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category or 'info' }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if not_found %}<div class="flash flash-warning">Page not found.</div>{% endif %}
+
+      <form method="post" action="{{ url_for('admin_login') }}" class="login-form">
+        <label>
+          <span>Email address</span>
+          <input type="email" name="email" placeholder="you@company.com" required autofocus />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Enter your password" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+
+      <p class="muted">Demo login: admin@example.com / changeme</p>
+    </main>
   </div>
 </body>
 </html>

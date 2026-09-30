@@ -4,7 +4,23 @@
 <section class="section">
   <div class="container two-col">
     <div class="product-image-large">
-      {% if product.image_path %}<img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" />{% endif %}
+      {% if product.image_path %}
+        <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'chippings' %}
+        <img src="{{ url_for('images', filename='rchippings.jpg') }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'sand' %}
+        <img src="{{ url_for('images', filename='sand.jpg') }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'bamboos' %}
+        <img src="{{ url_for('images', filename='Bamboo.jpg') }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'zinc' %}
+        <img src="{{ url_for('images', filename='zinc.jpg') }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'gravels' %}
+        <img src="{{ url_for('images', filename='gravel.jpg') }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'hardcore' %}
+        <img src="{{ url_for('images', filename='hardcore.jpg') }}" alt="{{ product.name }}" />
+      {% elif product.category|lower == 'cements' %}
+        <img src="{{ url_for('images', filename='cement.jpg') }}" alt="{{ product.name }}" />
+      {% endif %}
     </div>
     <div>
       <h1>{{ product.name }}</h1>

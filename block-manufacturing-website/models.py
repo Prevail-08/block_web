@@ -414,7 +414,7 @@ def list_categories() -> list:
         "Hardcore",
         "Cements",
         "Oil Products",
-        "All Building Materials",
+        "All Kinds of Quality Building Materials",
     ]
 
 

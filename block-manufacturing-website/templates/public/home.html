@@ -39,11 +39,7 @@
         <div class="quality-block-grid">
           <div class="product-card compact-product-card">
             <div class="product-image">
-              {% if block_products and block_products[0].image_path %}
-                <img src="{{ url_for('static', filename='images/9inches.jpg') }}" alt="9 inches" />
-              {% else %}
-                <div class="product-image-placeholder">9</div>
-              {% endif %}
+              <img src="{{ url_for('images', filename='9inches.jpg') }}" alt="9 inches" />
             </div>
             <div class="product-body">
               <h3>9 inches</h3>
@@ -52,11 +48,7 @@
           </div>
           <div class="product-card compact-product-card">
             <div class="product-image">
-              {% if block_products and block_products[1] and block_products[1].image_path %}
-                <img src="{{ url_for('static', filename='images/6inches.jpg') }}" alt="6 inches" />
-              {% else %}
-                <div class="product-image-placeholder">6</div>
-              {% endif %}
+              <img src="{{ url_for('images', filename='6inches.jpg') }}" alt="6 inches" />
             </div>
             <div class="product-body">
               <h3>6 inches</h3>
@@ -74,19 +66,19 @@
           <a class="product-card compact-product-card" href="{{ url_for('product_detail', slug=category_link) if category_link else '#' }}">
             <div class="product-image">
               {% if category == 'Chippings' %}
-                <img src="{{ url_for('static', filename='images/rchippings.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='rchippings.jpg') }}" alt="{{ category }}" />
               {% elif category == 'Sand' %}
-                <img src="{{ url_for('static', filename='images/sand.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='sand.jpg') }}" alt="{{ category }}" />
               {% elif category == 'Bamboos' %}
-                <img src="{{ url_for('static', filename='images/Bamboo.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='Bamboo.jpg') }}" alt="{{ category }}" />
               {% elif category == 'Zinc' %}
-                <img src="{{ url_for('static', filename='images/zinc.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='zinc.jpg') }}" alt="{{ category }}" />
               {% elif category == 'Gravels' %}
-                <img src="{{ url_for('static', filename='images/gravel.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='gravel.jpg') }}" alt="{{ category }}" />
               {% elif category == 'Hardcore' %}
-                <img src="{{ url_for('static', filename='images/hardcore.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='hardcore.jpg') }}" alt="{{ category }}" />
               {% elif category == 'Cements' %}
-                <img src="{{ url_for('static', filename='images/cement.jpg') }}" alt="{{ category }}" />
+                <img src="{{ url_for('images', filename='cement.jpg') }}" alt="{{ category }}" />
               {% elif category_products and category_products[0].image_path %}
                 <img src="{{ url_for('static', filename=category_products[0].image_path) }}" alt="{{ category }}" />
               {% else %}

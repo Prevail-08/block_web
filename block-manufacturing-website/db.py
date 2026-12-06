@@ -1,12 +1,66 @@
-"""SQLite connection and schema initialization."""
+"""Local SQLite and Turso database connection."""
+
 import os
 import sqlite3
 from contextlib import contextmanager
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "data", "app.db")
+DB_PATH = os.path.join(
+    os.path.dirname(__file__), "data", "app.db"
+)
+
+
+class TursoCursor:
+    def __init__(self, cursor):
+        self.cursor = cursor
+
+    def execute(self, sql, parameters=()):
+        self.cursor.execute(sql, parameters)
+        return self
+
+    def executescript(self, script):
+        statement = ""
+        for char in script:
+            statement += char
+            if char == ";" and sqlite3.complete_statement(statement):
+                self.cursor.execute(statement)
+                statement = ""
+        if statement.strip():
+            self.cursor.execute(statement)
+
+    def fetchone(self):
+        row = self.cursor.fetchone()
+        if row is None:
+            return None
+        columns = [c[0] for c in self.cursor.description]
+        return dict(zip(columns, row))
+
+    def fetchall(self):
+        columns = [c[0] for c in self.cursor.description]
+        return [
+            dict(zip(columns, row))
+            for row in self.cursor.fetchall()
+        ]
+
+    @property
+    def lastrowid(self):
+        return self.cursor.lastrowid
 
 
 def get_connection():
+    url = os.getenv("TURSO_DATABASE_URL")
+    token = os.getenv("TURSO_AUTH_TOKEN")
+
+    if url and token:
+        import libsql
+        return libsql.connect(
+            database=url,
+            auth_token=token
+        )
+
+    if os.getenv("VERCEL"):
+        raise RuntimeError("Turso credentials are missing")
+
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
@@ -14,19 +68,26 @@ def get_connection():
 
 
 @contextmanager
-def db_cursor(commit: bool = False):
+def db_cursor(commit=False):
     conn = get_connection()
+
     try:
         cur = conn.cursor()
+
+        if os.getenv("TURSO_DATABASE_URL"):
+            cur = TursoCursor(cur)
+
         yield cur
+
         if commit:
             conn.commit()
+
     except Exception:
         conn.rollback()
         raise
+
     finally:
         conn.close()
-
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -195,7 +256,7 @@ CREATE TABLE IF NOT EXISTS site_content (
 
 
 def init_db():
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
     with db_cursor(commit=True) as cur:
         cur.executescript(SCHEMA)
         cur.execute("SELECT id FROM site_settings WHERE id = 1")

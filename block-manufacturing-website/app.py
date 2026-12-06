@@ -31,8 +31,9 @@ from db import db_cursor, init_db
 BASE_DIR = Path(__file__).parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"
 IMAGE_DIR = BASE_DIR / "image"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+if not os.getenv("VERCEL"):
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED_IMAGE_EXT = {"jpg", "jpeg", "png", "webp", "gif"}
 MAX_IMAGE_DIM = 1600
@@ -72,6 +73,8 @@ def _save_image(file_storage, subdir: str) -> str:
         return ""
     if not _allowed_image(file_storage.filename):
         raise ValueError("Unsupported image type.")
+    if os.getenv("VERCEL"):
+        raise ValueError("Image uploads are disabled in the online demo.")
     folder = UPLOAD_DIR / subdir
     folder.mkdir(parents=True, exist_ok=True)
     ext = file_storage.filename.rsplit(".", 1)[1].lower()

@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import sys
+from getpass import getpass
+from dotenv import load_dotenv
+load_dotenv()
 
 import auth
 import models
@@ -14,10 +17,10 @@ def run():
         models.create_user(
             name="Site Admin",
             email="admin@example.com",
-            password_hash=auth.hash_password("changeme"),
+            password_hash=auth.hash_password(getpass("Enter admin password: ")),
             role="admin",
         )
-        print("Created admin user: admin@example.com / changeme")
+        print("Admin account created successfully")
 
     samples = [
         {"name": "Quality Block Standard 6 inch", "category": "quality blocks", "size_label": "6 inch",

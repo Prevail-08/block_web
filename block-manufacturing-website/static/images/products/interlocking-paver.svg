@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Interlocking concrete pavers</title>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#e8eef3"/>
+      <stop offset="1" stop-color="#cbd5df"/>
+    </linearGradient>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#8b98a5"/>
+      <stop offset="1" stop-color="#657381"/>
+    </linearGradient>
+    <pattern id="pavers" width="150" height="82" patternUnits="userSpaceOnUse">
+      <path d="M5 5h62l13 13v51H5z" fill="url(#stone)" stroke="#f3f6f8" stroke-width="5"/>
+      <path d="M80 5h65v64H80z" fill="#758391" stroke="#f3f6f8" stroke-width="5"/>
+      <path d="M-70 5h62v64h-62z" fill="#758391" stroke="#f3f6f8" stroke-width="5"/>
+      <path d="M70 18l13-13v64H70z" fill="#566572" opacity=".45"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="480" fill="url(#background)"/>
+  <path d="M0 94 640 50v430H0z" fill="#b9c4ce"/>
+  <path d="M0 112 640 66v414H0z" fill="url(#pavers)"/>
+  <path d="M0 112 640 66" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="8"/>
+  <rect x="34" y="30" width="186" height="42" rx="21" fill="#fff" fill-opacity=".88"/>
+  <text x="127" y="58" fill="#334155" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">CONCRETE PAVERS</text>
+</svg>

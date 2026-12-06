@@ -36,6 +36,7 @@ IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED_IMAGE_EXT = {"jpg", "jpeg", "png", "webp", "gif"}
 MAX_IMAGE_DIM = 1600
+NON_PRODUCT_CATEGORIES = {"all kinds of quality building materials"}
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
@@ -172,13 +173,21 @@ def contact():
 
 @app.route("/products")
 def products():
-    return render_template("public/products.html", products=models.list_products(active_only=True))
+    products = [
+        product for product in models.list_products(active_only=True)
+        if product["category"].strip().lower() not in NON_PRODUCT_CATEGORIES
+    ]
+    return render_template("public/products.html", products=products)
 
 
 @app.route("/products/<slug>")
 def product_detail(slug):
     product = models.get_product_by_slug(slug)
-    if not product or not product["is_active"]:
+    if (
+        not product
+        or not product["is_active"]
+        or product["category"].strip().lower() in NON_PRODUCT_CATEGORIES
+    ):
         abort(404)
     return render_template("public/product_detail.html", product=product)
 

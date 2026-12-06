@@ -479,9 +479,7 @@ a:hover {
   justify-content: center;
 }
 
-.login-card-header {
-  margin-bottom: 1rem;
-}
+.login-card-header { margin-bottom: 1rem; }
 
 .card-badge {
   display: inline-block;
@@ -562,37 +560,16 @@ a:hover {
 }
 
 @media (max-width: 720px) {
-  .admin-shell {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-sidebar {
-    display: flex;
-    flex-direction: row;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    padding: 0.75rem;
-  }
-
-  .admin-brand {
-    width: 100%;
-  }
-
-  .admin-sidebar nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { display: flex; flex-direction: row; gap: 0.5rem; flex-wrap: wrap; padding: 0.75rem; }
+  .admin-brand { width: 100%; }
+  .admin-sidebar nav { flex-direction: row; flex-wrap: wrap; }
 
   .login-shell {
     min-height: auto;
     border-radius: 22px;
   }
 
-  .login-hero {
-    padding: 2rem 1.5rem;
-  }
-
-  .login-card {
-    padding: 1.6rem 1.25rem;
-  }
+  .login-hero { padding: 2rem 1.5rem; }
+  .login-card { padding: 1.6rem 1.25rem; }
 }

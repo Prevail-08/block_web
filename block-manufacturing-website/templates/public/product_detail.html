@@ -6,20 +6,28 @@
     <div class="product-image-large">
       {% if product.image_path %}
         <img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'chippings' %}
+      {% elif '9 inch' in product.name|lower or '9-inch' in product.slug|lower %}
+        <img src="{{ url_for('images', filename='9inches.jpg') }}" alt="{{ product.name }}" />
+      {% elif '6 inch' in product.name|lower or '6-inch' in product.slug|lower %}
+        <img src="{{ url_for('images', filename='6inches.jpg') }}" alt="{{ product.name }}" />
+      {% elif 'chipping' in product.name|lower or product.category|lower == 'chippings' %}
         <img src="{{ url_for('images', filename='rchippings.jpg') }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'sand' %}
+      {% elif 'sand' in product.name|lower or product.category|lower == 'sand' %}
         <img src="{{ url_for('images', filename='sand.jpg') }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'bamboos' %}
+      {% elif 'bamboo' in product.name|lower or product.category|lower == 'bamboos' %}
         <img src="{{ url_for('images', filename='Bamboo.jpg') }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'zinc' %}
+      {% elif 'zinc' in product.name|lower or product.category|lower == 'zinc' %}
         <img src="{{ url_for('images', filename='zinc.jpg') }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'gravels' %}
+      {% elif 'gravel' in product.name|lower or product.category|lower == 'gravels' %}
         <img src="{{ url_for('images', filename='gravel.jpg') }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'hardcore' %}
+      {% elif 'hardcore' in product.name|lower or product.category|lower == 'hardcore' %}
         <img src="{{ url_for('images', filename='hardcore.jpg') }}" alt="{{ product.name }}" />
-      {% elif product.category|lower == 'cements' %}
+      {% elif 'cement' in product.name|lower or product.category|lower == 'cements' %}
         <img src="{{ url_for('images', filename='cement.jpg') }}" alt="{{ product.name }}" />
+      {% elif 'paver' in product.name|lower %}
+        <img src="{{ url_for('static', filename='images/products/interlocking-paver.svg') }}" alt="{{ product.name }}" />
+      {% elif 'diesel' in product.name|lower %}
+        <img src="{{ url_for('static', filename='images/products/diesel-fuel.svg') }}" alt="{{ product.name }}" />
       {% endif %}
     </div>
     <div>

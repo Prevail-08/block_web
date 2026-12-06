@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{% block title %}{{ site.company_name or 'Block Co.' }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ content.get('home_value_prop', 'Quality concrete blocks for every project.') }}{% endblock %}" />
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/favicon/block_favicon.jpg') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
-  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}" />
   {% block head_extra %}{% endblock %}
 </head>
 <body>
